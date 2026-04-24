@@ -1,7 +1,5 @@
 # SQL standards feature matrix
  
-Coverage: **SQL-92 → SQL:2023** core features, tracked across **PostgreSQL 17**, **MySQL 8**, **MariaDB 11**, **ClickHouse 24**, **otterbrix**, and **Otterstax**.
- 
 ## Legend
  
 | Symbol | Meaning |
@@ -261,14 +259,3 @@ Coverage: **SQL-92 → SQL:2023** core features, tracked across **PostgreSQL 17*
 | Join pushdown | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | Sort pushdown | ✅ | 🟡 | 🟡 | 🟡 | ❔ | ❔ |
  
----
- 
-## Notes
- 
-- **PG** is the OSS reference for standard compliance, with two notable exceptions: `SEQUENCE` (MariaDB adopted the standard `NEXT VALUE FOR` keyword more directly) and SQL:2011 temporal (MariaDB is the only OSS engine here with native system-versioning).
-- **MySQL / MariaDB** diverge most on recursive CTE extensions (`CYCLE`), set operation `ALL` variants, and stored-procedure dialects (MariaDB Oracle mode adds PL/SQL-compatible syntax).
-- **ClickHouse** treats relational SQL as a subset of a columnar/analytic engine: FKs, triggers, MERGE, LATERAL, SEQUENCE, and temporal are all outside its model. In exchange it has strong arrays, recursive CTE (24.3+), full window functions (21.x+), and built-in cross-engine table engines that substitute for SQL/MED.
-- **JSON_TABLE** appeared in PG 17 and MySQL 8.0; MariaDB and ClickHouse have not implemented it.
-- **MATCH_RECOGNIZE** and full **SQL/PGQ** are effectively Oracle-only outside the scope of this matrix.
-- **otterbrix** column kept at `❔` — fill against parser / test suite. Known a-priori constraints (no `EXPLAIN`, no `INTERVAL`, subqueries only in `FROM`, restricted `HAVING`) narrow several cells but do not determine them outright; confirm against the grammar.
-- Total rows: **167** across six sections, six database columns.
