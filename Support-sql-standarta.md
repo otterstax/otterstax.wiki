@@ -6,6 +6,7 @@
 |---|---|
 | ✅ | full support |
 | 🟡 | partial / non-standard syntax |
+| 🟠 | half done |
 | ❌ | missing |
 | ❔ | unverified |
  
