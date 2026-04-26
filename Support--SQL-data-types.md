@@ -5,8 +5,10 @@
 | ✅ | native type with standard keyword and semantics |
 | 🟡 | equivalent type under a different name, or standard keyword with quirks |
 | 🟠 | half done |
+| 🟣 | planned |
 | ❌ | no equivalent |
-| ❔ | unverified |
+| ❔ | research |
+
  
 ## Sections
  
@@ -25,14 +27,15 @@
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **1.1 Integer** | | | | | | |
-| SMALLINT (16-bit) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| INTEGER / INT (32-bit) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| BIGINT (64-bit) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| INT128 / INT256 (non-standard) | ❌ | ❌ | ❌ | ✅ | ❔ | ❔ |
+| SMALLINT (16-bit) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| INTEGER / INT (32-bit) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| BIGINT (64-bit) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| INT128 (non-standard) | ❌ | ❌ | ❌ | ✅ | 🟠 | 🟠 |
+| INT256 (non-standard) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | UNSIGNED modifier (non-standard) | ❌ | ✅ | ✅ | ✅ | ❔ | ❔ |
 | **1.2 Fixed-point** | | | | | | |
-| DECIMAL(p, s) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| NUMERIC(p, s) | ✅ | ✅ | ✅ | 🟡 | ❔ | ❔ |
+| DECIMAL(p, s) | ✅ | ✅ | ✅ | ✅ | 🟠 | 🟠 |
+| NUMERIC(p, s) | ✅ | ✅ | ✅ | 🟡 | 🟠 | 🟠 |
  
 ---
  
@@ -40,9 +43,9 @@
  
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| REAL (single precision) | ✅ | 🟡 | 🟡 | ✅ | ❔ | ❔ |
-| DOUBLE PRECISION | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| FLOAT(p) | ✅ | ✅ | ✅ | 🟡 | ❔ | ❔ |
+| REAL (single precision) | ✅ | 🟡 | 🟡 | ✅ | 🟣 | 🟣 |
+| DOUBLE PRECISION | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| FLOAT(p) | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ |
  
 ---
  
@@ -51,13 +54,13 @@
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **3.1 Standard character** | | | | | | |
-| CHAR(n) | ✅ | ✅ | ✅ | 🟡 | ❔ | ❔ |
-| VARCHAR(n) / CHARACTER VARYING(n) | ✅ | ✅ | ✅ | 🟡 | ❔ | ❔ |
-| NCHAR(n) / NVARCHAR(n) | 🟡 | ✅ | ✅ | 🟡 | ❔ | ❔ |
+| CHAR(n) | ✅ | ✅ | ✅ | 🟡 | 🟡 | 🟡 |
+| VARCHAR(n) / CHARACTER VARYING(n) | ✅ | ✅ | ✅ | 🟡 | 🟡 | 🟡 |
+| NCHAR(n) / NVARCHAR(n) | 🟡 | ✅ | ✅ | 🟡 | 🟡 | 🟡 |
 | CHARACTER LARGE OBJECT (CLOB) | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | **3.2 Non-standard common** | | | | | | |
-| TEXT (unlimited) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| Length enforcement on (VAR)CHAR(n) | ✅ | ✅ | ✅ | ❌ | ❔ | ❔ |
+| TEXT (unlimited) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Length enforcement on (VAR)CHAR(n) | ✅ | ✅ | ✅ | ❌ | 🟣 | 🟣 |
  
 ---
  
@@ -65,9 +68,9 @@
  
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| BINARY(n) | ❌ | ✅ | ✅ | 🟡 | ❔ | ❔ |
-| VARBINARY(n) | ❌ | ✅ | ✅ | 🟡 | ❔ | ❔ |
-| BINARY LARGE OBJECT (BLOB) | ❌ | ✅ | ✅ | 🟡 | ❔ | ❔ |
+| BINARY(n) | ❌ | ✅ | ✅ | 🟡 | 🟡 | 🟡 |
+| VARBINARY(n) | ❌ | ✅ | ✅ | 🟡 | 🟡 | 🟡 |
+| BINARY LARGE OBJECT (BLOB) | ❌ | ✅ | ✅ | 🟡 | ✅ | ✅ |
 | BYTEA (non-standard) | ✅ | ❌ | ❌ | 🟡 | ❔ | ❔ |
  
 ---
@@ -76,8 +79,8 @@
  
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| BOOLEAN (SQL:1999) | ✅ | 🟡 | 🟡 | ✅ | ❔ | ❔ |
-| BIT(n) | ✅ | ✅ | ✅ | ❌ | ❔ | ❔ |
+| BOOLEAN (SQL:1999) | ✅ | 🟡 | 🟡 | ✅ | ✅ | ✅ |
+| BIT(n) | ✅ | ✅ | ✅ | ❌ | 🟣 | 🟣 |
 | BIT VARYING(n) | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
  
 ---
@@ -87,16 +90,16 @@
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **6.1 Date & time** | | | | | | |
-| DATE | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| TIME \[WITHOUT TIME ZONE\] | ✅ | ✅ | ✅ | ❌ | ❔ | ❔ |
-| TIME WITH TIME ZONE | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
-| TIMESTAMP \[WITHOUT TIME ZONE\] | ✅ | 🟡 | 🟡 | ✅ | ❔ | ❔ |
-| TIMESTAMP WITH TIME ZONE | ✅ | 🟡 | 🟡 | 🟡 | ❔ | ❔ |
-| Sub-second precision (p) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
+| DATE | ✅ | ✅ | ✅ | ✅ | 🟡 | 🟡 |
+| TIME \[WITHOUT TIME ZONE\] | ✅ | ✅ | ✅ | ❌ | 🟡 | 🟡 |
+| TIME WITH TIME ZONE | ✅ | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| TIMESTAMP \[WITHOUT TIME ZONE\] | ✅ | 🟡 | 🟡 | ✅ | 🟡 | 🟡 |
+| TIMESTAMP WITH TIME ZONE | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Sub-second precision (p) | ✅ | ✅ | ✅ | ✅ | 🟡 | 🟡 |
 | **6.2 Interval** | | | | | | |
-| INTERVAL YEAR TO MONTH | 🟡 | ❌ | ❌ | ❌ | ❔ | ❔ |
-| INTERVAL DAY TO SECOND | 🟡 | ❌ | ❌ | ❌ | ❔ | ❔ |
-| INTERVAL as expression (non-type) | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
+| INTERVAL YEAR TO MONTH | 🟡 | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| INTERVAL DAY TO SECOND | 🟡 | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| INTERVAL as expression (non-type) | ✅ | ✅ | ✅ | ✅ | 🟡 | 🟡 |
  
 ---
  
@@ -104,10 +107,10 @@
  
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| ROW type / composite | ✅ | ❌ | ❌ | 🟡 | ❔ | ❔ |
-| ARRAY | ✅ | ❌ | ❌ | ✅ | ❔ | ❔ |
+| ROW type / composite | ✅ | ❌ | ❌ | 🟡 | ✅ | ✅ |
+| ARRAY | ✅ | ❌ | ❌ | ✅ | 🟡 | 🟡 |
 | MULTISET | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ |
-| Map / dictionary (non-standard) | 🟡 | ❌ | ❌ | ✅ | ❔ | ❔ |
+| Map / dictionary (non-standard) | 🟡 | ❌ | ❌ | ✅ | 🟣 | 🟣 |
 | REF type | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ |
  
 ---
@@ -117,18 +120,18 @@
 | Type | PG 17 | MySQL 8 | MariaDB 11 | CH 24 | otterbrix | Otterstax |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **8.1 Semi-structured** | | | | | | |
-| JSON (SQL:2016) | ✅ | ✅ | 🟡 | ✅ | ❔ | ❔ |
-| Binary JSON (JSONB-like) | ✅ | ✅ | ❌ | 🟡 | ❔ | ❔ |
+| JSON (SQL:2016) | ✅ | ✅ | 🟡 | ✅ | 🟡 | 🟡 |
+| Binary JSON (JSONB-like) | ✅ | ✅ | ❌ | 🟡 | 🟡 | 🟡 |
 | XML (SQL:2003) | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | **8.2 Identifiers & network** | | | | | | |
-| UUID | ✅ | 🟡 | ✅ | ✅ | ❔ | ❔ |
-| INET / IPv4 / IPv6 | ✅ | ❌ | ✅ | ✅ | ❔ | ❔ |
+| UUID | ✅ | 🟡 | ✅ | ✅ | 🟣 | 🟡 |
+| INET / IPv4 / IPv6 | ✅ | ❌ | ✅ | ✅ | 🟣 | 🟣 |
 | CIDR | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | MAC address | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | **8.3 Enum & domain** | | | | | | |
-| ENUM as reusable type | ✅ | 🟡 | 🟡 | 🟡 | ❔ | ❔ |
+| ENUM as reusable type | ✅ | 🟡 | 🟡 | 🟡 | ✅ | ✅ |
 | DOMAIN (constrained type) | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | Distinct (named) type | ✅ | ❌ | ❌ | ❌ | ❔ | ❔ |
 | **8.4 Geometry (non-standard)** | | | | | | |
-| Point / Polygon / LineString | ✅ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| Spatial indexing | 🟡 | ✅ | ✅ | 🟡 | ❔ | ❔ |
+| Point / Polygon / LineString | ✅ | ✅ | ✅ | ✅ | 🟣 | 🟣 |
+| Spatial indexing | 🟡 | ✅ | ✅ | 🟡 | 🟣 | 🟣 |
