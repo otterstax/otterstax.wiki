@@ -4,6 +4,7 @@
 |---|---|
 | ✅ | native type with standard keyword and semantics |
 | 🟡 | equivalent type under a different name, or standard keyword with quirks |
+| 🟠 | half done |
 | ❌ | no equivalent |
 | ❔ | unverified |
  
